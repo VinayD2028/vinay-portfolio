@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinay Devabhaktuni — Data Engineer & AI Researcher</title>
+<meta name="description" content="Vinay Devabhaktuni — Data Engineer, AI Systems Researcher, MS CS UNC Charlotte. Building scalable data pipelines and LLM evaluation systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #050C1A;
+  --navy2: #0D1B2E;
+  --navy3: #132238;
+  --card: #0F1E33;
+  --card2: #162540;
+  --cyan: #00C8F0;
+  --cyan2: #00E5FF;
+  --cyan-dim: rgba(0,200,240,0.12);
+  --cyan-glow: rgba(0,200,240,0.06);
+  --white: #EEF4FF;
+  --white2: #C8D8F0;
+  --muted: #7A9BC0;
+  --border: rgba(0,200,240,0.15);
+  --border2: rgba(0,200,240,0.08);
+  --green: #00E5A0;
+  --amber: #FFB800;
+  --red: #FF4D6A;
+  --purple: #A78BFA;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'DM Sans', sans-serif;
+  --font-code: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--cyan-dim); border-radius: 2px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%;
+  height: 64px;
+  background: rgba(5,12,26,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border2);
+}
+
+.nav-logo {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--cyan);
+  letter-spacing: 0.05em;
+}
+
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  letter-spacing: 0.03em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--cyan); }
+
+.nav-cta {
+  background: transparent;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-cta:hover { background: var(--cyan); color: var(--navy); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 5% 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cyan);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+.hero-name {
+  font-family: var(--font-mono);
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 0.8rem;
+}
+
+.hero-name span { color: var(--cyan); }
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  color: var(--white2);
+  font-weight: 300;
+  margin-bottom: 1.6rem;
+  min-height: 1.8rem;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px; height: 1em;
+  background: var(--cyan);
+  vertical-align: middle;
+  margin-left: 3px;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.badge {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  background: var(--cyan-glow);
+}
+.badge .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+.hero-actions {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+}
+
+.btn-primary {
+  background: var(--cyan);
+  color: var(--navy);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--white2);
+  border: 1px solid var(--border);
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* PIPELINE ANIMATION */
+.pipeline-canvas {
+  width: 100%;
+  position: relative;
+}
+
+.pipeline-svg {
+  width: 100%;
+  overflow: visible;
+}
+
+/* SECTIONS */
+section {
+  padding: 100px 5%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 0.6rem;
+}
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.section-desc {
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 580px;
+  margin-bottom: 3rem;
+  line-height: 1.8;
+}
+
+/* AI CHAT */
+#ai-chat-section {
+  padding: 100px 5%;
+}
+
+.chat-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.chat-widget {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.chat-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border2);
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card2);
+}
+
+.chat-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--cyan-dim);
+  border: 1px solid var(--cyan);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cyan);
+}
+
+.chat-title { font-size: 14px; font-weight: 500; color: var(--white); }
+.chat-status { font-size: 11px; color: var(--green); font-family: var(--font-mono); }
+
+.chat-suggestions {
+  padding: 14px 16px 0;
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+
+.suggestion-chip {
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+  background: transparent;
+  font-family: var(--font-mono);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.suggestion-chip:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: var(--cyan-glow);
+}
+
+.chat-messages {
+  padding: 16px;
+  min-height: 280px;
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.msg {
+  display: flex; gap: 10px;
+}
+.msg.user { flex-direction: row-reverse; }
+
+.msg-bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.msg.user .msg-bubble {
+  background: var(--cyan-dim);
+  border: 1px solid rgba(0,200,240,0.25);
+  color: var(--white);
+  border-radius: 10px 2px 10px 10px;
+}
+
+.msg.ai .msg-bubble {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  color: var(--white2);
+  border-radius: 2px 10px 10px 10px;
+}
+
+.msg-icon {
+  width: 28px; height: 28px; flex-shrink: 0;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+.msg.ai .msg-icon { background: var(--cyan-dim); border: 1px solid var(--cyan); color: var(--cyan); }
+.msg.user .msg-icon { background: rgba(167,139,250,0.15); border: 1px solid rgba(167,139,250,0.3); color: var(--purple); }
+
+.chat-input-row {
+  padding: 12px 16px;
+  display: flex; gap: 10px;
+  border-top: 1px solid var(--border2);
+  background: var(--card2);
+}
+
+.chat-input {
+  flex: 1;
+  background: var(--navy3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.chat-input:focus { border-color: var(--cyan); }
+.chat-input::placeholder { color: var(--muted); }
+
+.chat-send {
+  background: var(--cyan);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  color: var(--navy);
+  font-size: 16px;
+  transition: opacity 0.2s;
+  display: flex; align-items: center;
+}
+.chat-send:hover { opacity: 0.85; }
+.chat-send:disabled { opacity: 0.4; cursor: default; }
+
+.thinking {
+  display: flex; gap: 5px; align-items: center; padding: 4px 0;
+}
+.thinking span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cyan);
+  animation: bounce 1.2s ease-in-out infinite;
+}
+.thinking span:nth-child(2) { animation-delay: 0.2s; }
+.thinking span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce { 0%,80%,100%{transform:translateY(0);opacity:0.4} 40%{transform:translateY(-6px);opacity:1} }
+
+/* PROJECTS */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 24px;
+  transition: border-color 0.25s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.project-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.project-card:hover { border-color: var(--border); transform: translateY(-3px); }
+.project-card:hover::before { opacity: 1; }
+
+.project-tier {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+
+.project-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+}
+
+.project-impact {
+  font-size: 13px;
+  color: var(--green);
+  font-family: var(--font-mono);
+  margin-bottom: 12px;
+}
+
+.project-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.project-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 16px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--cyan-glow);
+  border: 1px solid var(--border2);
+  color: var(--cyan);
+}
+
+.project-link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 5px;
+  transition: color 0.2s;
+}
+.project-link:hover { color: var(--cyan); }
+
+/* SKILLS */
+.skills-section-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.skill-group {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.skill-group-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.skill-group-title::after {
+  content: ''; flex: 1; height: 1px;
+  background: var(--border2);
+}
+
+.skill-item {
+  margin-bottom: 12px;
+}
+
+.skill-row {
+  display: flex; justify-content: space-between;
+  margin-bottom: 4px;
+}
+.skill-name {
+  font-size: 13px;
+  color: var(--white2);
+  font-family: var(--font-code);
+}
+.skill-level {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.skill-bar {
+  height: 3px;
+  background: var(--navy3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.skill-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.4,0,0.2,1);
+}
+.skill-fill.amber { background: var(--amber); }
+.skill-fill.purple { background: var(--purple); }
+.skill-fill.green { background: var(--green); }
+
+/* EXPERIENCE TIMELINE */
+.timeline {
+  position: relative;
+  padding-left: 32px;
+}
+.timeline::before {
+  content: '';
+  position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--cyan), var(--border2));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 3rem;
+}
+.timeline-dot {
+  position: absolute;
+  left: -36px; top: 6px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--cyan);
+  border: 2px solid var(--navy);
+  box-shadow: 0 0 10px rgba(0,200,240,0.5);
+}
+
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+.timeline-role {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+.timeline-org {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.timeline-detail {
+  font-size: 13.5px;
+  color: var(--white2);
+  line-height: 1.7;
+}
+
+.timeline-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-top: 10px;
+}
+
+/* RESEARCH */
+.research-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.research-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 28px;
+  position: relative;
+}
+
+.research-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  margin-bottom: 16px;
+}
+.status-submitted {
+  background: rgba(0,229,160,0.1);
+  color: var(--green);
+  border: 1px solid rgba(0,229,160,0.2);
+}
+.status-prep {
+  background: rgba(255,184,0,0.1);
+  color: var(--amber);
+  border: 1px solid rgba(255,184,0,0.2);
+}
+
+.research-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.research-journal {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cyan);
+  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+}
+.research-meta {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.research-stat {
+  display: flex; gap: 1.5rem;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border2);
+}
+.stat-item { text-align: center; }
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cyan);
+}
+.stat-label {
+  font-size: 10px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* CONTACT */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.contact-links {
+  display: flex; flex-direction: column; gap: 1rem;
+}
+
+.contact-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--white2);
+  font-size: 13.5px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.contact-item:hover { border-color: var(--cyan); color: var(--cyan); }
+
+.contact-icon {
+  width: 36px; height: 36px;
+  background: var(--cyan-dim);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.contact-value { font-size: 13.5px; }
+
+/* PHOTO */
+.hero-photo-wrap {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+}
+.photo-ring {
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  padding: 8px;
+  position: relative;
+}
+.photo-ring::before {
+  content: '';
+  position: absolute; inset: -8px;
+  border-radius: 50%;
+  border: 1px dashed var(--border);
+  animation: spin 20s linear infinite;
+}
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+.photo-inner {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 58%;
+  transform: scale(1.15);
+  transform-origin: 50% 20%;
+  display: block;
+  background: var(--card);
+  filter: grayscale(10%);
+}
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border2);
+  padding: 3rem 5%;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* DIVIDER */
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border2);
+  margin: 0 5%;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SECONDARY PROJECTS */
+.secondary-projects {
+  margin-top: 2rem;
+}
+.secondary-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.secondary-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 16px 20px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.2s;
+}
+.secondary-card:hover { border-color: var(--border); }
+.secondary-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white2);
+  font-family: var(--font-mono);
+  margin-bottom: 4px;
+}
+.secondary-desc { font-size: 12px; color: var(--muted); }
+.secondary-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+.secondary-link:hover { color: var(--cyan); }
+
+/* OPT BANNER */
+.opt-banner {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid rgba(0,229,160,0.25);
+  border-radius: 6px;
+  background: rgba(0,229,160,0.06);
+  margin-bottom: 2rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--green);
+  letter-spacing: 0.03em;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero-grid, .chat-container, .research-grid, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .skills-section-inner { grid-template-columns: 1fr; }
+  .hero-photo-wrap { justify-content: center; margin-bottom: 2rem; order: -1; }
+  .photo-ring { width: 200px; height: 200px; }
+  nav .nav-links { display: none; }
+}
+
+/* BG GRID */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,200,240,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,240,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+section, nav, #hero, #ai-chat-section, footer {
+  position: relative; z-index: 1;
+}
+
+/* LOADING */
+.ai-loading { display: none; }
+.ai-loading.active { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">VD &gt; _</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="downloadResume()">Resume ↓</a>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">// data engineer & ai researcher</div>
+      <h1 class="hero-name">Vinay<br><span>Devabhaktuni</span></h1>
+      <p class="hero-subtitle" id="typewriter"></p>
+      <div class="opt-banner">
+        <span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;"></span>
+        Available July 2, 2026 · OPT Authorized · STEM Extension Eligible
+      </div>
+      <div class="hero-meta">
+        <div class="badge"><span class="dot"></span>Open to work · USA</div>
+        <div class="badge">MS CS · UNCC · 3.9 GPA</div>
+        <div class="badge">2 yrs · Cognizant</div>
+      </div>
+      <div class="hero-actions">
+        <a href="#ai-chat-section" class="btn-primary">Ask my AI →</a>
+        <a href="https://github.com/VinayD2028" target="_blank" class="btn-ghost">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/vinay-devabhaktuni-b974162b0" target="_blank" class="btn-ghost">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="photo-ring">
+        <img src="IMG_2802.jpeg" alt="Vinay Devabhaktuni" class="photo-inner" onerror="this.style.display='none';this.parentNode.innerHTML+='<div style=\'width:100%;height:100%;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:2rem;color:var(--cyan);\'>VD</div>'">
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- PIPELINE — full width below hero -->
+<div style="padding: 3rem 5% 3.5rem; background: var(--navy);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.4rem;">// live data pipeline stack</div>
+    <svg viewBox="0 0 1075 90" style="width:100%;display:block;overflow:visible;">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="rgba(0,200,240,0.7)" stroke-width="2" stroke-linecap="round"/>
+        </marker>
+      </defs>
+
+      <!-- Node 1: S3 -->
+      <rect x="0" y="10" width="155" height="65" rx="8" fill="#0F1E33" stroke="rgba(0,200,240,0.4)" stroke-width="1.5"/>
+      <text x="77" y="34" text-anchor="middle" font-family="'Space Mono',monospace" font-size="9" fill="#00C8F0" letter-spacing="0.1em">STORAGE</text>
+      <text x="77" y="58" text-anchor="middle" font-family="'Space Mono',monospace" font-size="19" font-weight="700" fill="#EEF4FF">S3</text>
+
+      <line x1="157" y1="42" x2="185" y2="42" stroke="rgba(0,200,240,0.55)" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- Node 2: Glue -->
+      <rect x="187" y="10" width="155" height="65" rx="8" fill="#0F1E33" stroke="rgba(0,200,240,0.4)" stroke-width="1.5"/>
+      <text x="264" y="34" text-anchor="middle" font-family="'Space Mono',monospace" font-size="9" fill="#00C8F0" letter-spacing="0.1em">ETL ENGINE</text>
+      <text x="264" y="58" text-anchor="middle" font-family="'Space Mono',monospace" font-size="15" font-weight="700" fill="#EEF4FF">AWS Glue</text>
+
+      <line x1="344" y1="42" x2="372" y2="42" stroke="rgba(0,200,240,0.55)" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- Node 3: Redshift -->
+      <rect x="374" y="10" width="155" height="65" rx="8" fill="#0F1E33" stroke="rgba(0,200,240,0.4)" stroke-width="1.5"/>
+      <text x="451" y="34" text-anchor="middle" font-family="'Space Mono',monospace" font-size="9" fill="#00C8F0" letter-spacing="0.1em">DATA WAREHOUSE</text>
+      <text x="451" y="58" text-anchor="middle" font-family="'Space Mono',monospace" font-size="15" font-weight="700" fill="#EEF4FF">Redshift</text>
+
+      <line x1="531" y1="42" x2="559" y2="42" stroke="rgba(0,200,240,0.55)" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- Node 4: Athena -->
+      <rect x="561" y="10" width="155" height="65" rx="8" fill="#0F1E33" stroke="rgba(0,200,240,0.4)" stroke-width="1.5"/>
+      <text x="638" y="34" text-anchor="middle" font-family="'Space Mono',monospace" font-size="9" fill="#00C8F0" letter-spacing="0.1em">QUERY ENGINE</text>
+      <text x="638" y="58" text-anchor="middle" font-family="'Space Mono',monospace" font-size="19" font-weight="700" fill="#EEF4FF">Athena</text>
+
+      <line x1="718" y1="42" x2="746" y2="42" stroke="rgba(0,200,240,0.55)" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- Node 5: Lambda -->
+      <rect x="748" y="10" width="155" height="65" rx="8" fill="#0F1E33" stroke="rgba(0,200,240,0.4)" stroke-width="1.5"/>
+      <text x="825" y="34" text-anchor="middle" font-family="'Space Mono',monospace" font-size="9" fill="#00C8F0" letter-spacing="0.1em">ORCHESTRATION</text>
+      <text x="825" y="58" text-anchor="middle" font-family="'Space Mono',monospace" font-size="15" font-weight="700" fill="#EEF4FF">Lambda</text>
+
+      <line x1="905" y1="42" x2="933" y2="42" stroke="rgba(0,200,240,0.55)" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- Node 6: REST API -->
+      <rect x="935" y="10" width="140" height="65" rx="8" fill="#162540" stroke="rgba(0,200,240,0.8)" stroke-width="2"/>
+      <text x="1005" y="34" text-anchor="middle" font-family="'Space Mono',monospace" font-size="9" fill="#00C8F0" letter-spacing="0.1em">OUTPUT</text>
+      <text x="1005" y="58" text-anchor="middle" font-family="'Space Mono',monospace" font-size="15" font-weight="700" fill="#00C8F0">REST API</text>
+
+      <!-- Particles -->
+      <circle r="6" fill="#00C8F0" opacity="0.9">
+        <animateMotion dur="3.5s" repeatCount="indefinite" path="M 77 42 L 264 42 L 451 42 L 638 42 L 825 42 L 1005 42"/>
+      </circle>
+      <circle r="4" fill="#00E5A0" opacity="0.75">
+        <animateMotion dur="3.5s" begin="1.2s" repeatCount="indefinite" path="M 77 42 L 264 42 L 451 42 L 638 42 L 825 42 L 1005 42"/>
+      </circle>
+      <circle r="3" fill="#EEF4FF" opacity="0.35">
+        <animateMotion dur="3.5s" begin="2.4s" repeatCount="indefinite" path="M 77 42 L 264 42 L 451 42 L 638 42 L 825 42 L 1005 42"/>
+      </circle>
+    </svg>
+  </div>
+</div>
+
+<!-- AI CHAT SECTION -->
+<div id="ai-chat-section">
+  <div class="chat-container">
+    <div class="reveal">
+      <div class="section-label">// ai-powered</div>
+      <h2 class="section-title">Ask me anything</h2>
+      <p class="section-desc">My AI assistant is trained on my resume, projects, and research. Ask it anything a recruiter or engineer might want to know — it answers in real time.</p>
+      <div style="margin-top:1.5rem;">
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-bottom:10px;">What recruiters ask:</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;color:var(--white2);padding:8px 14px;background:var(--card);border-radius:6px;border-left:2px solid var(--cyan);">"Does Vinay know PySpark and AWS Glue?"</div>
+          <div style="font-size:13px;color:var(--white2);padding:8px 14px;background:var(--card);border-radius:6px;border-left:2px solid var(--purple);">"Tell me about his research on LLM hallucinations"</div>
+          <div style="font-size:13px;color:var(--white2);padding:8px 14px;background:var(--card);border-radius:6px;border-left:2px solid var(--green);">"Is he authorized to work in the US?"</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <div class="chat-widget">
+        <div class="chat-header">
+          <div class="chat-avatar">AI</div>
+          <div>
+            <div class="chat-title">Vinay's Portfolio AI</div>
+            <div class="chat-status">● online</div>
+          </div>
+        </div>
+        <div class="chat-suggestions">
+          <button class="suggestion-chip" onclick="sendSuggestion(this)">PySpark experience?</button>
+          <button class="suggestion-chip" onclick="sendSuggestion(this)">LLM research?</button>
+          <button class="suggestion-chip" onclick="sendSuggestion(this)">Work authorization?</button>
+          <button class="suggestion-chip" onclick="sendSuggestion(this)">AWS skills?</button>
+          <button class="suggestion-chip" onclick="sendSuggestion(this)">Available when?</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg ai">
+            <div class="msg-icon">AI</div>
+            <div class="msg-bubble">Hi! I'm Vinay's portfolio assistant. Ask me about his skills, projects, research, or work authorization — I'll answer based on his actual resume and work. What would you like to know?</div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" class="chat-input" id="chat-input" placeholder="Ask about Vinay..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="chat-send" id="chat-send" onclick="sendChat()">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// open source & portfolio</div>
+  <h2 class="section-title">Projects</h2>
+  <p class="section-desc">Spanning serverless data infrastructure, semantic search, ML pipelines, and civic tech.</p>
+
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-tier">Featured · Data Engineering</div>
+      <div class="project-name">AWS Serverless Data Pipeline</div>
+      <div class="project-impact">↑ Production-grade · Open source · CloudFormation IaC</div>
+      <div class="project-desc">
+        A fully automated, event-driven ETL pipeline built entirely on AWS serverless services. An S3 <code style="color:var(--cyan);font-family:var(--font-code);font-size:12px;">PutObject</code> event triggers a Lambda function which invokes an AWS Glue PySpark job. Transformed data lands in Amazon Redshift for warehousing and is simultaneously queryable via Athena using a REST API endpoint. Infrastructure provisioned via CloudFormation — deployable in one command.
+        <br><br>
+        <strong style="color:var(--white);font-size:12px;">Architecture:</strong> <span style="font-family:var(--font-code);font-size:12px;color:var(--cyan)">S3 → Lambda → Glue (PySpark) → Redshift + Athena → API Gateway</span>
+      </div>
+      <div class="project-tags">
+        <span class="tag">AWS Glue</span><span class="tag">Lambda</span><span class="tag">Redshift</span><span class="tag">Athena</span><span class="tag">S3</span><span class="tag">CloudFormation</span><span class="tag">PySpark</span><span class="tag">API Gateway</span>
+      </div>
+      <a href="https://github.com/VinayD2028/aws-serverless-data-pipeline" target="_blank" class="project-link">github.com/VinayD2028/aws-serverless-data-pipeline ↗</a>
+    </div>
+
+    <div class="project-card reveal" style="transition-delay:0.1s">
+      <div class="project-tier">Featured · AI / Semantic Search</div>
+      <div class="project-name">Manhua Matchmaker</div>
+      <div class="project-impact">↑ 600× faster than fuzzy matching · sub-100ms on CPU · No GPU required</div>
+      <div class="project-desc">
+        A semantic manga/manhua recommendation engine that replaced slow fuzzy string matching with dense vector retrieval. Titles and synopses are encoded using <code style="color:var(--cyan);font-family:var(--font-code);font-size:12px;">Sentence-BERT</code>, stored in a FAISS flat index, and retrieved via approximate nearest-neighbor search. Delivers top-K recommendations under 100ms on CPU hardware — a 600× throughput improvement over the baseline.
+        <br><br>
+        <strong style="color:var(--white);font-size:12px;">Key insight:</strong> Pre-computed FAISS index eliminates per-query encoding overhead; similarity search takes ~0.3ms for 10,000 titles.
+      </div>
+      <div class="project-tags">
+        <span class="tag">FAISS</span><span class="tag">Sentence-BERT</span><span class="tag">Python</span><span class="tag">Vector Search</span><span class="tag">Embeddings</span><span class="tag">NLP</span>
+      </div>
+      <a href="https://github.com/VinayD2028/manhua-matchmaker" target="_blank" class="project-link">github.com/VinayD2028/manhua-matchmaker ↗</a>
+    </div>
+
+    <div class="project-card reveal" style="transition-delay:0.2s">
+      <div class="project-tier">Featured · Civic Tech · Team Project</div>
+      <div class="project-name">HUD FMR Fair Pay Dashboard</div>
+      <div class="project-impact">↑ Real HUD federal data · County-level affordability · Relocation tool</div>
+      <div class="project-desc">
+        Interactive data dashboard comparing HUD Fair Market Rents against local wages across all US counties. Built with Ajitesh Tippireddy and Sai Priyanka Taduri. Features a D3.js choropleth map for visual affordability comparison, a county ranking table sortable by rent-to-wage ratio, and a relocation calculator that tells you how much salary you'd need to maintain your standard of living in any US county.
+        <br><br>
+        <strong style="color:var(--white);font-size:12px;">Data source:</strong> HUD FMR API + BLS wage data · <strong style="color:var(--white);">Covers:</strong> all 3,000+ US counties
+      </div>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">D3.js</span><span class="tag">HUD API</span><span class="tag">Choropleth</span><span class="tag">BLS Data</span><span class="tag">Geospatial</span>
+      </div>
+      <a href="https://github.com/VinayD2028/HUD-FMR-Dashboard" target="_blank" class="project-link">github.com/VinayD2028/HUD-FMR-Dashboard ↗</a>
+    </div>
+
+    <div class="project-card reveal" style="transition-delay:0.1s">
+      <div class="project-tier">Featured · LLM Automation</div>
+      <div class="project-name">Job Search Automation System</div>
+      <div class="project-impact">↑ End-to-end LLM pipeline · Apify + Ollama + Gmail API</div>
+      <div class="project-desc">
+        A fully automated job discovery and scoring pipeline. Apify actors scrape LinkedIn, Indeed, and other job boards daily → raw postings stored in SQLite → <code style="color:var(--cyan);font-family:var(--font-code);font-size:12px;">Ollama/llama3.2</code> scores each posting against a resume using an LLM prompt → top-scored roles assembled into a digest → Gmail API delivers the daily email summary automatically.
+        <br><br>
+        <strong style="color:var(--white);font-size:12px;">Pipeline:</strong> <span style="font-family:var(--font-code);font-size:12px;color:var(--cyan)">Apify scraper → SQLite → llama3.2 scorer → Gmail digest</span>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Apify</span><span class="tag">Ollama</span><span class="tag">llama3.2</span><span class="tag">SQLite</span><span class="tag">Gmail API</span><span class="tag">Python</span><span class="tag">LLM</span>
+      </div>
+      <a href="https://github.com/VinayD2028/job-search-automation" target="_blank" class="project-link">github.com/VinayD2028/job-search-automation ↗</a>
+    </div>
+
+    <div class="project-card reveal" style="transition-delay:0.2s">
+      <div class="project-tier">Featured · MLOps · Spark</div>
+      <div class="project-name">Customer Churn MLOps Pipeline</div>
+      <div class="project-impact">↑ Full ML lifecycle · PySpark feature engineering · Batch inference</div>
+      <div class="project-desc">
+        Production-style MLOps pipeline for customer churn prediction at scale. PySpark handles feature engineering on large customer datasets — encoding, aggregation, and imputation. Spark MLlib trains gradient-boosted tree classifiers. A model registry pattern versions each trained model, and the best-performing version is promoted to batch inference. Designed to mirror real enterprise ML workflows.
+        <br><br>
+        <strong style="color:var(--white);font-size:12px;">Stages:</strong> Ingest → Feature Eng → Train → Evaluate → Register → Batch Predict
+      </div>
+      <div class="project-tags">
+        <span class="tag">PySpark</span><span class="tag">Spark MLlib</span><span class="tag">MLOps</span><span class="tag">Model Registry</span><span class="tag">Python</span><span class="tag">Batch Inference</span>
+      </div>
+      <a href="https://github.com/VinayD2028/customer-churn-mlops-spark" target="_blank" class="project-link">github.com/VinayD2028/customer-churn-mlops-spark ↗</a>
+    </div>
+
+    <div class="project-card reveal" style="transition-delay:0.3s">
+      <div class="project-tier">Featured · Deep Learning · Generative AI</div>
+      <div class="project-name">Text-to-Motion Diffusion (ACMDM)</div>
+      <div class="project-impact">↑ Generative AI · Text-conditioned 3D motion synthesis</div>
+      <div class="project-desc">
+        Implementation of a text-conditioned motion generation model using diffusion. Given a natural language prompt (e.g. "a person walks forward and waves"), the model generates realistic 3D human motion sequences. Based on the ACMDM architecture — applies transformer-based diffusion denoising over motion token sequences conditioned on CLIP text embeddings.
+        <br><br>
+        <strong style="color:var(--white);font-size:12px;">Stack:</strong> PyTorch · CLIP text encoder · Transformer denoiser · 3D skeleton renderer
+      </div>
+      <div class="project-tags">
+        <span class="tag">PyTorch</span><span class="tag">Diffusion Models</span><span class="tag">CLIP</span><span class="tag">Transformers</span><span class="tag">3D Motion</span><span class="tag">Generative AI</span>
+      </div>
+      <a href="https://github.com/VinayD2028/Text-to-Motion-Diffusion-ACMDM" target="_blank" class="project-link">github.com/VinayD2028/Text-to-Motion-Diffusion-ACMDM ↗</a>
+    </div>
+  </div>
+
+  <!-- Secondary projects -->
+  <div class="secondary-projects reveal" style="margin-top:3rem;">
+    <div class="secondary-title">More projects</div>
+    <div class="secondary-grid">
+      <div class="secondary-card">
+        <div>
+          <div class="secondary-name">SafeCity-ML</div>
+          <div class="secondary-desc">ML for urban crime prediction & safety scoring</div>
+        </div>
+        <a href="https://github.com/VinayD2028/SafeCity-ML" target="_blank" class="secondary-link">↗</a>
+      </div>
+      <div class="secondary-card">
+        <div>
+          <div class="secondary-name">Fake News Detection</div>
+          <div class="secondary-desc">NLP classifier for misinformation detection</div>
+        </div>
+        <a href="https://github.com/VinayD2028/Fake-News-Detection" target="_blank" class="secondary-link">↗</a>
+      </div>
+      <div class="secondary-card">
+        <div>
+          <div class="secondary-name">SparkStream Music Analytics</div>
+          <div class="secondary-desc">Real-time streaming analytics with Spark</div>
+        </div>
+        <a href="https://github.com/VinayD2028/SparkStream-Music-Analytics" target="_blank" class="secondary-link">↗</a>
+      </div>
+      <div class="secondary-card">
+        <div>
+          <div class="secondary-name">IoT Spark Sensor Analytics</div>
+          <div class="secondary-desc">IoT sensor stream processing at scale</div>
+        </div>
+        <a href="https://github.com/VinayD2028/iot-spark-sensor-analytics" target="_blank" class="secondary-link">↗</a>
+      </div>
+      <div class="secondary-card">
+        <div>
+          <div class="secondary-name">Serverless ETL Pipeline</div>
+          <div class="secondary-desc">Lightweight serverless ETL on cloud functions</div>
+        </div>
+        <a href="https://github.com/VinayD2028/ServerlessETLPipeline" target="_blank" class="secondary-link">↗</a>
+      </div>
+      <div class="secondary-card">
+        <div>
+          <div class="secondary-name">Social Media Analytics</div>
+          <div class="secondary-desc">PySpark analytics on social graph data</div>
+        </div>
+        <a href="https://github.com/VinayD2028/social-media-analytics-pyspark-spark" target="_blank" class="secondary-link">↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-label">// academic publications</div>
+  <h2 class="section-title">Research</h2>
+  <p class="section-desc">Investigating how LLMs fail when writing code — and how software engineers should respond.</p>
+  <div class="research-grid">
+    <div class="research-card reveal">
+      <div class="research-status status-submitted">
+        <span style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;"></span>
+        Submitted for Review
+      </div>
+      <div class="research-title">"Engineering Trust When AI Writes Your Software"</div>
+      <div class="research-journal">IEEE Computer · Manuscript COM-2026-05-0175</div>
+      <div class="research-meta">
+        Marco Vieira, Ajitesh Reddy, Vinay Devabhaktuni<br><br>
+        Research feature on how software engineering teams can build trust frameworks when AI-generated code is part of the production pipeline. Bridges hallucination taxonomy findings with practical engineering guidance.
+      </div>
+    </div>
+    <div class="research-card reveal" style="transition-delay:0.15s">
+      <div class="research-status status-prep">
+        <span style="width:6px;height:6px;border-radius:50%;background:var(--amber);display:inline-block;"></span>
+        IEEE Submission Prep
+      </div>
+      <div class="research-title">LLM Code Hallucination Taxonomy: A Structured Classification of Failure Modes</div>
+      <div class="research-journal">IEEE · Co-author with Ajitesh Tippireddy & Prof. Marco Vieira</div>
+      <div class="research-meta">
+        6-category taxonomy (H1–H6) of how LLMs hallucinate when solving competitive programming problems. Annotated 9,900 solutions across 6 models. Inter-rater agreement improved from κ=0.14 to κ=0.77 through iterative codebook refinement.
+      </div>
+      <div class="research-stat">
+        <div class="stat-item">
+          <div class="stat-value">9,900</div>
+          <div class="stat-label">Solutions</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">6</div>
+          <div class="stat-label">LLMs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">κ=0.77</div>
+          <div class="stat-label">Agreement</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">1.7%</div>
+          <div class="stat-label">Struct. Rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// technical stack</div>
+  <h2 class="section-title">Skills</h2>
+  <p class="section-desc">Built through 2 years industry experience, graduate research, and 20+ projects.</p>
+  <div class="skills-section-inner">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Programming & Querying</div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Python</span><span class="skill-level">Expert</span></div><div class="skill-bar"><div class="skill-fill" data-w="0.95"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">SQL / PL/SQL</span><span class="skill-level">Expert</span></div><div class="skill-bar"><div class="skill-fill" data-w="0.93"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Java / Spring Boot</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-w="0.85"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">JavaScript / Node.js</span><span class="skill-level">Intermediate</span></div><div class="skill-bar"><div class="skill-fill" data-w="0.75"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">GraphQL / REST</span><span class="skill-level">Intermediate</span></div><div class="skill-bar"><div class="skill-fill" data-w="0.74"></div></div></div>
+    </div>
+    <div class="skill-group reveal" style="transition-delay:0.1s">
+      <div class="skill-group-title">ETL, Orchestration & Data Modeling</div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">PySpark / Spark SQL / Spark ML</span><span class="skill-level">Expert</span></div><div class="skill-bar"><div class="skill-fill amber" data-w="0.92"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Apache Airflow</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill amber" data-w="0.85"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Kafka / Spark Streaming</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill amber" data-w="0.82"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Partitioning / Query Optimization</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill amber" data-w="0.87"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Automated Data Validation</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill amber" data-w="0.85"></div></div></div>
+    </div>
+    <div class="skill-group reveal" style="transition-delay:0.2s">
+      <div class="skill-group-title">Cloud (AWS) & Storage</div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">S3 · Glue · Glue Data Catalog · Athena</span><span class="skill-level">Expert</span></div><div class="skill-bar"><div class="skill-fill purple" data-w="0.92"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Lambda · EC2 · Redshift · SageMaker</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill purple" data-w="0.86"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">CloudWatch · IAM</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill purple" data-w="0.83"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Hadoop / HDFS / Hive</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill purple" data-w="0.80"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">MySQL · PostgreSQL · NoSQL</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill purple" data-w="0.87"></div></div></div>
+    </div>
+    <div class="skill-group reveal" style="transition-delay:0.3s">
+      <div class="skill-group-title">AI Integration, DevOps & Testing</div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">LLM Evaluation · RAG · FAISS</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill green" data-w="0.87"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">SentenceTransformers</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill green" data-w="0.85"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Claude · Gemini · ChatGPT · Ollama</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill green" data-w="0.83"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Git · GitHub Actions · Docker · Jenkins</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill green" data-w="0.88"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">JUnit · Angular Testing · CI/CD</span><span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill green" data-w="0.82"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">// career timeline</div>
+  <h2 class="section-title">Experience</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;">
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--purple);box-shadow:0 0 10px rgba(167,139,250,0.5);"></div>
+        <div class="timeline-date">Aug 2024 – May 2026</div>
+        <div class="timeline-role">Graduate Research Assistant</div>
+        <div class="timeline-org">UNC Charlotte · Prof. Marco Vieira</div>
+        <div class="timeline-detail">
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li style="padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--cyan);">→</span> Architected a serverless event-driven ETL pipeline on AWS (S3 → Lambda → Glue Crawler → Athena → Flask/EC2), partitioning raw ingestion by date and source to power five self-service analytics queries for research stakeholders.</li>
+            <li style="padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--cyan);">→</span> Built a modular four-stage PySpark/Spark SQL transformation layer with reusable feature modules and tested data contracts, processing multi-source structured and semi-structured inputs into curated analytical tables.</li>
+            <li style="padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--cyan);">→</span> Automated multi-stage research workflows in Airflow + Lambda under scoped IAM least-privilege roles with CloudWatch monitoring, eliminating ~15 hrs/week of manual operations.</li>
+            <li style="padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--cyan);">→</span> Co-authored IEEE article on trust engineering for LLM-generated code; defined a five-class hallucination taxonomy (H1–H5) with programmatic grounding tests across GPT-4, Claude, and Codex.</li>
+          </ul>
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">AWS</span><span class="tag">PySpark</span><span class="tag">Airflow</span><span class="tag">LLM Eval</span><span class="tag">Flask</span><span class="tag">IEEE</span>
+        </div>
+      </div>
+    </div>
+    <div class="timeline reveal" style="transition-delay:0.15s">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Jun 2023 – Jun 2024</div>
+        <div class="timeline-role">Programmer Analyst</div>
+        <div class="timeline-org">Cognizant Technology Solutions · Chennai, India</div>
+        <div class="timeline-detail">
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li style="padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--cyan);">→</span> Migrated a high-traffic legacy monolith to Docker-containerized microservices on AWS, reducing long-term technical debt and improving deployment cadence.</li>
+            <li style="padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--cyan);">→</span> Tuned Spring Framework REST endpoints and backend SQL (indexing, query plan analysis) to cut API response times <strong style="color:var(--green);">30%</strong> under production load.</li>
+            <li style="padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--cyan);">→</span> Established GitHub Actions CI/CD quality gates with AI-assisted code review and static analysis, reducing post-deployment defects across the team.</li>
+            <li style="padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--cyan);">→</span> Improved distributed processing efficiency <strong style="color:var(--green);">20%</strong> by parallelizing Java algorithms with multithreading.</li>
+          </ul>
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">GitHub Actions</span><span class="tag">MySQL</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--muted);box-shadow:none;"></div>
+        <div class="timeline-date">Aug 2022 – Jun 2023</div>
+        <div class="timeline-role">Programmer Analyst Trainee</div>
+        <div class="timeline-org">Cognizant Technology Solutions · Hyderabad, India</div>
+        <div class="timeline-detail">
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li style="padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--cyan);">→</span> Engineered Python ingestion pipelines with 10+ automated data validation workflows (schema checks, null-rate thresholds, referential integrity), reducing manual reconciliation <strong style="color:var(--green);">40%</strong> while maintaining 99.9% data integrity.</li>
+            <li style="padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--cyan);">→</span> Accelerated complex SQL query execution <strong style="color:var(--green);">25%</strong> by refactoring with stored procedures, triggers, views, and partition-aware indexing.</li>
+            <li style="padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--cyan);">→</span> Integrated Kafka real-time streaming into a Java Spring Boot microservices stack backed by MySQL and NoSQL stores, enabling sub-second processing latency.</li>
+            <li style="padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--cyan);">→</span> Orchestrated end-to-end ETL workflows in Airflow, improving scheduling efficiency <strong style="color:var(--green);">20%</strong>; deployed via GitHub CI/CD with rollback safeguards, cutting deployment errors <strong style="color:var(--green);">15%</strong>.</li>
+          </ul>
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">Python</span><span class="tag">Airflow</span><span class="tag">Kafka</span><span class="tag">SQL</span><span class="tag">Spring Boot</span><span class="tag">NoSQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">// academic background</div>
+  <h2 class="section-title">Education</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+    <div class="research-card reveal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--cyan);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;">Aug 2024 – May 2026</div>
+          <div style="font-size:1.05rem;font-weight:600;color:var(--white);margin-bottom:4px;">Master of Science, Computer Science</div>
+          <div style="font-size:13px;color:var(--muted);">University of North Carolina at Charlotte</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;margin-left:12px;">
+          <div style="font-family:var(--font-mono);font-size:1.4rem;font-weight:700;color:var(--cyan);">3.9</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">GPA / 4.0</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--white2);line-height:1.7;margin-bottom:14px;">
+        Graduated May 9, 2026 · Charlotte, NC<br>
+        Graduate Research Assistant under Prof. Marco Vieira (Aug 2024 – May 2026). Focus on Big Data systems, distributed computing, machine learning, and software engineering.
+      </div>
+      <div style="padding-top:14px;border-top:1px solid var(--border2);">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">Certificates</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="tag">AWS Academy Data Engineering</span>
+          <span class="tag">Generative AI — IBM</span>
+          <span class="tag">Python Data Analytics — Meta</span>
+          <span class="tag">SQL Certification</span>
+        </div>
+      </div>
+    </div>
+    <div class="research-card reveal" style="transition-delay:0.15s">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;">Aug 2018 – Jul 2022</div>
+          <div style="font-size:1.05rem;font-weight:600;color:var(--white);margin-bottom:4px;">Bachelor of Technology, Computer Science</div>
+          <div style="font-size:13px;color:var(--muted);">CMR Technical Campus, Hyderabad, India</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;margin-left:12px;">
+          <div style="font-family:var(--font-mono);font-size:1.4rem;font-weight:700;color:var(--muted);">7.24</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">GPA / 10.0</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--white2);line-height:1.7;margin-bottom:14px;">
+        Hyderabad, India<br>
+        Foundation in computer science engineering — algorithms, data structures, databases, operating systems, and software development.
+      </div>
+      <div style="padding-top:14px;border-top:1px solid var(--border2);">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">Additional Certificates</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="tag">PHP & MySQL — IIT Bombay</span>
+          <span class="tag">Intro to JavaScript — Udemy</span>
+          <span class="tag">A/B Testing — DataCamp</span>
+          <span class="tag">Intro to Data Analytics — Meta</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// get in touch</div>
+  <h2 class="section-title">Contact</h2>
+  <p class="section-desc">Open to Data Engineer, AI Engineer, and Software Developer roles starting July 2, 2026. Available anywhere in the USA.</p>
+  <div class="contact-grid">
+    <div class="contact-links reveal">
+      <a href="mailto:Vinaydevabhaktuni2028@gmail.com" class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">Vinaydevabhaktuni2028@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/vinay-devabhaktuni-b974162b0" target="_blank" class="contact-item">
+        <div class="contact-icon">in</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">vinay-devabhaktuni-b974162b0</div>
+        </div>
+      </a>
+      <a href="https://github.com/VinayD2028" target="_blank" class="contact-item">
+        <div class="contact-icon">⌥</div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">github.com/VinayD2028</div>
+        </div>
+      </a>
+      <a href="tel:5093388387" class="contact-item">
+        <div class="contact-icon">☎</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+1 (509) 338-8387</div>
+        </div>
+      </a>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;">
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--cyan);margin-bottom:16px;letter-spacing:0.08em;">// quick facts</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border2);">
+            <span style="font-size:13px;color:var(--muted);font-family:var(--font-mono);">Work Auth</span>
+            <span style="font-size:13px;color:var(--green);font-family:var(--font-mono);">OPT · STEM Extension</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border2);">
+            <span style="font-size:13px;color:var(--muted);font-family:var(--font-mono);">Available</span>
+            <span style="font-size:13px;color:var(--white);font-family:var(--font-mono);">July 2, 2026</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border2);">
+            <span style="font-size:13px;color:var(--muted);font-family:var(--font-mono);">Location</span>
+            <span style="font-size:13px;color:var(--white);font-family:var(--font-mono);">Anywhere · USA</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border2);">
+            <span style="font-size:13px;color:var(--muted);font-family:var(--font-mono);">Target Roles</span>
+            <span style="font-size:13px;color:var(--white);font-family:var(--font-mono);text-align:right;">Data Eng · AI Eng · SWE</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-size:13px;color:var(--muted);font-family:var(--font-mono);">Response Time</span>
+            <span style="font-size:13px;color:var(--green);font-family:var(--font-mono);">Within 24 hours</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-family:var(--font-mono);color:var(--muted);font-size:12px;">
+    Built by Vinay Devabhaktuni · vinaydevabhaktuni.vercel.app · 2026
+  </div>
+  <div style="margin-top:8px;font-size:11px;color:var(--border);">
+    Data Engineer · AI Researcher · UNC Charlotte MS CS
+  </div>
+</footer>
+
+<script>
+// TYPEWRITER
+const phrases = [
+  "Data Engineer · AWS · PySpark",
+  "AI Systems Researcher · LLMs",
+  "MS CS · UNC Charlotte · 3.9 GPA",
+  "Open to work · July 2026"
+];
+let pi = 0, ci = 0, deleting = false;
+const el = document.getElementById('typewriter');
+function type() {
+  const phrase = phrases[pi];
+  if (!deleting) {
+    el.innerHTML = phrase.slice(0, ci+1) + '<span class="cursor"></span>';
+    ci++;
+    if (ci === phrase.length) { deleting = true; setTimeout(type, 2200); return; }
+  } else {
+    el.innerHTML = phrase.slice(0, ci-1) + '<span class="cursor"></span>';
+    ci--;
+    if (ci === 0) { deleting = false; pi = (pi+1) % phrases.length; setTimeout(type, 400); return; }
+  }
+  setTimeout(type, deleting ? 40 : 65);
+}
+type();
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// SKILL BARS
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.transform = `scaleX(${bar.dataset.w})`;
+      });
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.skill-group').forEach(g => skillObserver.observe(g));
+
+// AI CHAT
+const KNOWLEDGE = `
+You are the AI portfolio assistant for Vinay Devabhaktuni. Answer questions about Vinay only. Be specific, concise, and cite his actual projects and experience. Never fabricate details.
+
+ABOUT VINAY:
+- Full name: Vinay Devabhaktuni
+- MS Computer Science, UNC Charlotte, GPA 3.9/4.0, graduated May 9 2026
+- Available: July 2, 2026. Work auth: OPT (STEM extension eligible, ~3 years total)
+- Location: Open to anywhere in USA
+- Email: Vinaydevabhaktuni2028@gmail.com | GitHub: VinayD2028 | LinkedIn: vinay-devabhaktuni-b974162b0
+
+INDUSTRY EXPERIENCE (Cognizant, Aug 2022 - Jun 2024):
+- Programmer Analyst Trainee (Aug 2022 - Jun 2023), Programmer Analyst (Jun 2023 - Jun 2024)
+- Walmart project: Data catalog curation with PySpark/SQL. Used GitHub Copilot to scale from 3000 to 5000 daily records (67% throughput increase)
+- Toyota project: Full-stack Java Spring Boot, Angular, React, Angular testing (Karma/Jasmine, 90%+ coverage), AWS, GitHub Copilot integration
+
+RESEARCH:
+- Paper 1 (Submitted): "Engineering Trust When AI Writes Your Software" - IEEE Computer journal, Manuscript COM-2026-05-0175. Authors: Marco Vieira, Ajitesh Reddy, Vinay Devabhaktuni.
+- Paper 2 (In prep for IEEE): LLM Code Hallucination Taxonomy. Co-authored with Ajitesh Tippireddy under Prof. Marco Vieira. Dataset: 9900 competitive programming solutions across 6 LLMs. 6-category taxonomy H1-H6. Inter-rater agreement improved from kappa=0.14 to kappa=0.77. Finding: 1.7% structural hallucination rate, H2 (undefined symbols) = ~75% of structural cases.
+
+PROJECTS:
+1. aws-serverless-data-pipeline: End-to-end serverless ETL on AWS. S3 triggers Lambda → Glue ETL → Redshift → Athena → REST API. CloudFormation IaC. Production-grade, open source.
+2. manhua-matchmaker: Semantic manga recommendation. FAISS + Sentence-BERT. 600x faster than fuzzy matching, sub-100ms on CPU.
+3. HUD-FMR-Dashboard: Civic tech. HUD Fair Market Rents vs wages across US counties. Choropleth maps, county rankings, relocation calculator. Team project with Ajitesh Tippireddy and Sai Priyanka Taduri.
+4. job-search-automation: LLM pipeline. Apify scrapes jobs → Ollama/llama3.2 scores fit → SQLite stores → Gmail API sends digest.
+5. customer-churn-mlops-spark: PySpark MLOps pipeline. Feature engineering → model training → versioning → batch inference.
+6. Text-to-Motion-Diffusion-ACMDM: Text-conditioned 3D motion generation using diffusion models. PyTorch.
+7. SafeCity-ML: ML for urban crime/safety prediction.
+8. Fake-News-Detection: NLP misinformation classifier.
+9. SparkStream-Music-Analytics, iot-spark-sensor-analytics, social-media-analytics-pyspark-spark: Streaming and batch analytics with Spark.
+10. ServerlessETLPipeline: Lightweight serverless ETL.
+
+SKILLS:
+- Data Engineering: PySpark (expert), AWS Glue/Athena (expert), SQL/Redshift (expert), Lambda/S3, Kafka, Hadoop/MapReduce, Hive
+- AI/ML: Python (expert), FAISS, embeddings, RAG pipelines, LLM evaluation, SageMaker, PyTorch
+- Software: Java/Spring Boot (advanced), Angular (advanced), React, REST APIs, GitHub Copilot
+- Tools: Git, GitHub Actions, Docker, Karma/Jasmine, CloudFormation
+`;
+
+let chatHistory = [];
+
+async function callClaude(question) {
+  chatHistory.push({ role: "user", content: question });
+  const resp = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: chatHistory, system: KNOWLEDGE })
+  });
+  const data = await resp.json();
+  if (!resp.ok || data.error) {
+    const errMsg = typeof data.error === 'string' ? data.error : (data.error?.message || JSON.stringify(data.error) || `Server error ${resp.status}`);
+    throw new Error(errMsg);
+  }
+  const answer = data.content?.[0]?.text || "Sorry, I couldn't get a response right now.";
+  chatHistory.push({ role: "assistant", content: answer });
+  return answer;
+}
+
+function appendMsg(role, text) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  div.innerHTML = `<div class="msg-icon">${role === 'ai' ? 'AI' : 'You'}</div><div class="msg-bubble">${text}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+
+function showThinking() {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg ai';
+  div.id = 'thinking-msg';
+  div.innerHTML = `<div class="msg-icon">AI</div><div class="msg-bubble"><div class="thinking active"><span></span><span></span><span></span></div></div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+async function sendChat() {
+  const input = document.getElementById('chat-input');
+  const sendBtn = document.getElementById('chat-send');
+  const q = input.value.trim();
+  if (!q) return;
+  input.value = '';
+  sendBtn.disabled = true;
+  appendMsg('user', q);
+  showThinking();
+  try {
+    const answer = await callClaude(q);
+    document.getElementById('thinking-msg')?.remove();
+    appendMsg('ai', answer);
+  } catch(e) {
+    document.getElementById('thinking-msg')?.remove();
+    appendMsg('ai', `Error: ${e.message}`);
+  }
+  sendBtn.disabled = false;
+  input.focus();
+}
+
+function sendSuggestion(btn) {
+  const questions = {
+    "PySpark experience?": "Tell me about Vinay's PySpark and data engineering experience",
+    "LLM research?": "Tell me about Vinay's LLM hallucination research",
+    "Work authorization?": "Is Vinay authorized to work in the US? What's his OPT status?",
+    "AWS skills?": "What AWS services has Vinay worked with?",
+    "Available when?": "When is Vinay available to start a new role?"
+  };
+  const q = questions[btn.textContent] || btn.textContent;
+  document.getElementById('chat-input').value = q;
+  sendChat();
+}
+
+function downloadResume() {
+  const existing = document.getElementById('resume-dropdown');
+  if (existing) { existing.remove(); return; }
+  const nav = document.querySelector('nav');
+  const btn = nav.querySelector('.nav-cta');
+  const dropdown = document.createElement('div');
+  dropdown.id = 'resume-dropdown';
+  dropdown.style.cssText = 'position:fixed;top:70px;right:calc(5% + 0px);background:var(--card2);border:1px solid var(--border);border-radius:8px;overflow:hidden;z-index:200;min-width:240px;box-shadow:0 8px 32px rgba(0,0,0,0.4);';
+  dropdown.innerHTML = `
+    <div style="padding:10px 14px;font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:0.1em;border-bottom:1px solid var(--border2);">SELECT RESUME</div>
+    <a href="resume_data_engineer.pdf" download style="display:flex;align-items:center;gap:10px;padding:12px 16px;color:var(--white2);text-decoration:none;font-size:13px;transition:background 0.15s;" onmouseover="this.style.background='var(--cyan-dim)'" onmouseout="this.style.background='transparent'">
+      <span style="color:var(--cyan);font-family:var(--font-mono);font-size:11px;">DE</span>
+      <div><div style="font-weight:500;">Data Engineer</div><div style="font-size:11px;color:var(--muted);">AWS · PySpark · Redshift</div></div>
+    </a>
+    <a href="resume_software_developer.pdf" download style="display:flex;align-items:center;gap:10px;padding:12px 16px;color:var(--white2);text-decoration:none;font-size:13px;border-top:1px solid var(--border2);transition:background 0.15s;" onmouseover="this.style.background='var(--cyan-dim)'" onmouseout="this.style.background='transparent'">
+      <span style="color:var(--purple);font-family:var(--font-mono);font-size:11px;">SWE</span>
+      <div><div style="font-weight:500;">Software Developer</div><div style="font-size:11px;color:var(--muted);">Java · Angular · Spring Boot</div></div>
+    </a>
+  `;
+  document.body.appendChild(dropdown);
+  setTimeout(() => document.addEventListener('click', function handler(e) {
+    if (!dropdown.contains(e.target) && e.target !== btn) { dropdown.remove(); document.removeEventListener('click', handler); }
+  }), 100);
+}
+</script>
+</body>
+</html>
